@@ -1,0 +1,32 @@
+/* 「野生Bryce」静止水印：钉在画框右下角，半透明，不拦截任何输入。
+   没有任何动画，也不占 WebGL 帧预算（draw call / 三角面均为 0 增量）。
+   位置压在底部遮幅黑边里、控制条（bottom: 2.4u）之下，不遮挡界面与画面主体。
+   公网平台注入的右下角角标会压住这里，watermark.js 会在运行时把水印左移到角标左侧。 */
+.wm {
+  position: absolute;
+  right: calc(var(--u, 1vw) * 1.6);
+  bottom: calc(var(--u, 1vw) * 0.4);
+  z-index: 40;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  /* 避让平台角标时的整体左移量，由 watermark.js 运行时测量后写入；没有角标时为 0 */
+  transform: translateX(var(--wm-dx, 0px));
+  transition: transform 0.3s ease;
+}
+.wm-text {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: clamp(11px, calc(var(--u, 1vw) * 1.7), 28px);
+  line-height: 1.05;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.34);
+  /* 描边画在填充之下（paint-order），只在字形外缘留一圈淡边，亮背景上也能读清 */
+  -webkit-text-stroke: calc(var(--u, 1vw) * 0.05) rgba(0, 0, 0, 0.22);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 calc(var(--u, 1vw) * 0.5) rgba(0, 0, 0, 0.32),
+    0 calc(var(--u, 1vw) * 0.1) calc(var(--u, 1vw) * 0.16) rgba(0, 0, 0, 0.28);
+}

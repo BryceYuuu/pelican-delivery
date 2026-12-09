@@ -1,0 +1,22 @@
+{
+  "name": "pelican-delivery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PELican Delivery / 鹈鹕外卖 — cinematic 3D showcase opening (Three.js + GSAP)",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5188",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5188",
+    "capture": "node scripts/capture.mjs",
+    "inspect": "node scripts/capture.mjs --inspect"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0",
+    "vite": "^8.0.13"
+  }
+}

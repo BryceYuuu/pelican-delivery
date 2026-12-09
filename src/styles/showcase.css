@@ -1,0 +1,16 @@
+.showcase-action {
+  position: absolute;
+  inset: auto auto 7% 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  background: #152b2a;
+  border: 1px solid #a6c4bb;
+  padding: 0.72em 1.65em;
+  font: 600 clamp(13px, 1.4vw, 20px) system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.showcase-action:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
