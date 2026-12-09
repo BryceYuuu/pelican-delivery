@@ -2,7 +2,7 @@
 
 使用 **MiniMax M4** 制作的 3D 网页骑行送外卖小游戏，基于 Three.js、GSAP 与原生 Web Audio 实时合成构建，所有 3D 角色、建筑场景、昼夜光照与音效均由代码程序化生成。
 
-- 在线试玩：https://1z7if9c4k9bk4.space.mcode.cn/
+- 在线试玩：https://pelican.bryceyu.com/
 - 创作者：野生Bryce
 
 ## 实机画面
